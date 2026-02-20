@@ -1,0 +1,35 @@
+<div style="margin-top: 20px; border: 1px solid #ffb6c1; padding: 15px; border-radius: 8px;">
+  <h3>Listado de Tareas</h3>
+
+  <label>Filtrar: </label>
+  <select [(ngModel)]="filtroEstado" style="margin-bottom: 15px;">
+    <option value="Todas">Todas</option>
+    <option value="Pendiente">Pendiente</option>
+    <option value="En progreso">En progreso</option>
+    <option value="Completada">Completada</option>
+  </select>
+
+  <div *ngIf="tareasFiltradas.length === 0" style="color: red; font-weight: bold;">
+    No hay tareas para mostrar con este filtro.
+  </div>
+
+  <div *ngFor="let t of tareasFiltradas" 
+       style="background-image: url('flores.jpg'); 
+        background-size: cover; 
+        background-position: center;
+        border: 1px solid #ffb6c1; 
+        padding: 10px; 
+        margin-bottom: 10px; 
+        border-radius: 10px;
+        overflow: hidden;">>
+    <h4 style="margin: 0;">{{ t.titulo }}</h4>
+    <p style="color: #666;">{{ t.descripcion }}</p>
+    
+    <label>Estado: </label>
+    <select [value]="t.estado" (change)="cambiarEstado(t.id, $event)">
+      <option value="Pendiente">Pendiente</option>
+      <option value="En progreso">En progreso</option>
+      <option value="Completada">Completada</option>
+    </select>
+  </div>
+</div>
